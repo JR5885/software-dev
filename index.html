@@ -32,7 +32,13 @@ if(location.protocol==='file:'||saved||wrong){
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#131314);--ink:light-dark(#1f1f1f,#e8eaed);--mute:light-dark(#50555b,#bdc1c6);--line:light-dark(#dadce0,#3c4043);--blue:#1a73e8;--link:light-dark(#0b57d0,#a8c7fa);--b1:light-dark(#d3e3fd,#12335f);--r1:light-dark(#fad2cf,#5a1f1a);--y1:light-dark(#feefc3,#4d3b05);--g1:light-dark(#ceead6,#123d22);--card:light-dark(#fff,#1f1f20)}
+/* theme colors as plain values, so older in-app browsers show them */
+:root{--c0:#fff;--c1:#1f1f1f;--c2:#50555b;--c3:#dadce0;--c4:#0b57d0;--c5:#d3e3fd;--c6:#fad2cf;--c7:#feefc3;--c8:#ceead6;--c9:#fff;--c10:#fbd9cf;--c11:#a8321c;--c12:#e3a797;--c13:#e6f4ea;--c14:#137333;--c15:#a8cdb4;--rule:#0003}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--c0:#131314;--c1:#e8eaed;--c2:#bdc1c6;--c3:#3c4043;--c4:#a8c7fa;--c5:#12335f;--c6:#5a1f1a;--c7:#4d3b05;--c8:#123d22;--c9:#1f1f20;--c10:#4a2219;--c11:#ffb4a0;--c12:#7a4536;--c13:#10281a;--c14:#81c995;--c15:#2f5a3e;--rule:#fff4}}
+:root[data-theme=dark]{--c0:#131314;--c1:#e8eaed;--c2:#bdc1c6;--c3:#3c4043;--c4:#a8c7fa;--c5:#12335f;--c6:#5a1f1a;--c7:#4d3b05;--c8:#123d22;--c9:#1f1f20;--c10:#4a2219;--c11:#ffb4a0;--c12:#7a4536;--c13:#10281a;--c14:#81c995;--c15:#2f5a3e;--rule:#fff4}
+</style>
+<style>
+:root{color-scheme:light dark;--bg:var(--c0);--ink:var(--c1);--mute:var(--c2);--line:var(--c3);--blue:#1a73e8;--link:var(--c4);--b1:var(--c5);--r1:var(--c6);--y1:var(--c7);--g1:var(--c8);--card:var(--c9)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -64,10 +70,10 @@ nav{display:flex}nav a{color:var(--mute);text-decoration:none;padding:10px 14px;
 .pm{position:relative;flex:none}.pm summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:99px;font-size:16px;font-weight:500;color:var(--ink);background:var(--b1);cursor:pointer;white-space:nowrap}.pm summary::-webkit-details-marker{display:none}.pm summary svg{transition:transform .2s}.pm[open] summary svg{transform:rotate(180deg)}
 .pm ol{counter-reset:p;list-style:none;position:absolute;z-index:6;top:calc(100% + 8px);left:0;width:min(360px,calc(100vw - 32px));max-height:calc(100vh - 100px);overflow:auto;margin:0;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 36px #0003;text-align:left}
 .pm li{counter-increment:p}.pm li a{display:flex;gap:12px;align-items:center;min-height:46px;padding:8px 14px;border-radius:14px;color:var(--ink);text-decoration:none;font-size:16px;line-height:1.35}.pm li a::before{content:counter(p);flex:none;width:1.1em;color:var(--link);font-weight:500}.pm li a:hover,.pm li [aria-current]{background:var(--b1)}
-.cta .pm summary{min-height:48px;padding:10px 26px;color:var(--link);background:transparent;border:1px solid var(--line)}.cta .pm summary:hover{background:var(--b1)}.cta .pm ol{left:50%;transform:translateX(-50%)}
+.cta .pm summary{min-height:48px;padding:10px 26px;color:var(--link);background:transparent;border:1px solid var(--line)}.cta .pm summary:hover{background:var(--b1)}.cta .pm ol{z-index:4;left:50%;transform:translateX(-50%)}
 .here{display:inline-block;border-radius:99px;padding:4px 14px;font-size:15px;font-weight:500;line-height:1.6;margin-bottom:14px;background:#fff;color:#1f1f1f}
 #kids-ai,#mall,#rental,#ai-suite,#robot-arm,#monitoring{scroll-margin-top:4px}
-@media(max-width:600px){.cta{position:relative}.pm{position:static}.cta .pm ol{left:0;right:0;width:auto;transform:none}header .pm ol{left:16px;right:16px;width:auto}header .pm summary{padding:8px 12px;font-size:15px}.brand{gap:8px;font-size:17px}.brand svg{width:26px}.lang button{min-width:44px}}
+@media(max-width:600px){.cta .pm{order:3;flex:0 0 100%}.cta .pm summary{width:max-content;margin:auto}.cta .pm ol{position:static;width:100%;max-height:none;transform:none;margin-top:12px;box-shadow:none}.hero .cta{padding-bottom:4px}header .pm{position:static}header .pm ol{left:16px;right:16px;width:auto}header .pm summary{padding:8px 12px;font-size:15px}.brand{gap:8px;font-size:17px}.brand svg{width:26px}.lang button{min-width:44px}}
 nav a{white-space:nowrap}@media(max-width:1060px){nav{display:none}}
 </style>
 <header><div class="wrap">
@@ -116,7 +122,7 @@ h1{font-size:clamp(36px,5.6vw,68px);letter-spacing:-.03em}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
 .who{border-radius:32px;padding:clamp(26px,3.6vw,48px)}
 .who>p{margin-top:12px}
-.big{display:flex;flex-wrap:wrap;gap:14px 32px;min-height:104px;align-items:center;margin-block:22px;padding-block:18px;border-block:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.big{display:flex;flex-wrap:wrap;gap:14px 32px;min-height:104px;align-items:center;margin-block:22px;padding-block:18px;border-block:1px solid var(--rule)}
 .big b{display:block;font-size:clamp(28px,3.2vw,42px);font-weight:500;line-height:1.1;letter-spacing:-.02em}.big span{font-size:15px}
 .tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.tags li{background:var(--card);border-radius:99px;padding:5px 15px;font-size:15px}
 .xp{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:20px}h4{margin:0 0 4px;font-size:19px;font-weight:500;line-height:1.35}.xp p{font-size:16px}
@@ -196,9 +202,9 @@ h1{font-size:clamp(36px,5.6vw,68px);letter-spacing:-.03em}
 <p class="note wrap"><span lang="zh-Hant">品牌已遮蔽。畫面為重新設計的展示版，商品與數據皆為示範。</span><span lang="en">Brand hidden. Screens are redesigned for display, with sample products and data.</span></p></section>
 
 <style>
-#shop{background:light-dark(#fbd9cf,#4a2219)}
+#shop{background:var(--c10)}
 #shop .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:36px 56px;align-items:center}
-#shop h2{margin-bottom:18px}#shop .facts{margin:26px 0;gap:14px 34px}#shop .facts b{color:light-dark(#a8321c,#ffb4a0)}
+#shop h2{margin-bottom:18px}#shop .facts{margin:26px 0;gap:14px 34px}#shop .facts b{color:var(--c11)}
 #shop .tags li{background:var(--card)}
 .demo{position:relative;padding:0 9% 34px 0}
 .win{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 18px 44px #0003}
@@ -207,7 +213,7 @@ h1{font-size:clamp(36px,5.6vw,68px);letter-spacing:-.03em}
 @keyframes pan{0%,8%{transform:none}92%,100%{transform:translateY(calc(-100% + 100% * 0.29038))}}
 .hand{position:absolute;right:0;bottom:0;width:25%;border-radius:11.2%/5.2%;box-shadow:0 0 0 5px #202124,0 14px 30px #0005;height:auto}
 #shop .note{font-size:14px;margin-top:20px;color:var(--mute)}
-#shop .back{grid-column:1/-1;border-top:1px solid light-dark(#e3a797,#7a4536);padding-top:clamp(36px,5vw,60px)}
+#shop .back{grid-column:1/-1;border-top:1px solid var(--c12);padding-top:clamp(36px,5vw,60px)}
 .back h3{margin-bottom:10px}.back>p{max-width:44em}
 .live-admin{display:block;width:100%;height:760px;max-height:92vh;margin-top:26px;border:0;border-radius:18px;background:#f4f3ef;box-shadow:0 18px 44px #0003}
 @media(max-width:640px){.live-admin{height:680px;max-height:84vh}}
@@ -525,7 +531,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,r:U.r}));hot?.ready?hot.rea
 .mc-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .mc{border-radius:32px;padding:clamp(26px,3.4vw,44px);display:flex;flex-direction:column}.mc .rl{color:var(--mute);margin:6px 0 16px;font-size:16px}
 .mc ul{margin:0 0 24px;padding-left:1.2em;display:grid;gap:6px;font-size:16px}
-.mt{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:auto;padding-top:16px;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}.mt b{font-size:18px;font-weight:500}
+.mt{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:auto;padding-top:16px;border-top:1px solid var(--rule)}.mt b{font-size:18px;font-weight:500}
 @media(max-width:860px){.tri,.mc-g{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="mobile"><div class="wrap">
@@ -640,11 +646,11 @@ dt{color:var(--mute)}dd{margin:0;font-size:clamp(21px,2.6vw,30px);line-height:1.
 <div class="ind"><img style="object-position:50% 100%" src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?fm=jpg&amp;q=75&amp;rect=717,1378,2853,1902&amp;w=1200&amp;h=800&amp;fit=crop" width="1200" height="800" alt="藍天下的太陽能板陣列 / Rows of solar panels under a blue sky" loading="lazy"><h3><span lang="zh-Hant">太陽能發電</span><span lang="en">Solar power</span></h3></div>
 </div></div></section>
 <style>
-#service{background:light-dark(#e6f4ea,#10281a)}
-.sv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.sv li{background:var(--card);border-radius:28px;padding:28px;display:flex;flex-direction:column}.sv h3{font-size:23px}.sv p{font-size:16px;margin:8px 0 20px}.sv b{margin-top:auto;font-weight:500;color:light-dark(#137333,#81c995)}
+#service{background:var(--c13)}
+.sv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.sv li{background:var(--card);border-radius:28px;padding:28px;display:flex;flex-direction:column}.sv h3{font-size:23px}.sv p{font-size:16px;margin:8px 0 20px}.sv b{margin-top:auto;font-weight:500;color:var(--c14)}
 .get{background:#188038;color:#fff;border-radius:28px;padding:26px 28px;margin-top:20px;font-size:18px}.get b{font-weight:500;margin-right:16px}
 .ft{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 64px;margin-top:clamp(44px,6vw,72px)}.ft h3{margin-bottom:20px}
-.pr{margin:0;padding:0;list-style:none}.pr li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px;padding-block:14px;border-top:1px solid light-dark(#a8cdb4,#2f5a3e)}.pr b{font-weight:500;font-size:19px}
+.pr{margin:0;padding:0;list-style:none}.pr li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px;padding-block:14px;border-top:1px solid var(--c15)}.pr b{font-weight:500;font-size:19px}
 .ok{margin:0;padding-left:1.2em;display:grid;gap:10px}
 @media(max-width:960px){.sv{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.sv,.ft{grid-template-columns:minmax(0,1fr)}}
 </style>
